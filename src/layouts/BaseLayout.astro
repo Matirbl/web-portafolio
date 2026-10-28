@@ -1,0 +1,170 @@
+---
+import { PROFILE } from '@/data/portfolio';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalURL?: URL | string;
+  ogImage?: string;
+}
+
+const {
+  title = `${PROFILE.shortName} — ${PROFILE.role}`,
+  description = PROFILE.summary,
+  canonicalURL = new URL(Astro.url.pathname, Astro.site),
+  ogImage = '/og-cover.png',
+} = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: PROFILE.name,
+  jobTitle: PROFILE.role,
+  description: PROFILE.summary,
+  email: PROFILE.email,
+  telephone: PROFILE.phoneFormatted,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Cipolletti',
+    addressRegion: 'Río Negro',
+    addressCountry: 'AR',
+  },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Universidad Nacional del Comahue (UNCo)',
+  },
+  knowsAbout: [
+    'Etendo ERP',
+    'Java',
+    'Jasper Reports',
+    'AI Automation',
+    'Multi-Tenant SaaS',
+    'NestJS',
+    'Fastify',
+    'PostgreSQL',
+    'TypeScript',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={PROFILE.name} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Tipografías limpias y técnicas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
+    <meta property="og:locale" content="es_AR" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <meta name="theme-color" content="#0A1A2F" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+
+  <body
+    class="bg-palette-darkest text-palette-ice font-sans antialiased selection:bg-palette-steel selection:text-palette-ice min-h-screen flex flex-col relative overflow-x-hidden"
+  >
+    <!-- Fondo con imagen de red geométrica (fondo.jpg) + capa atmosférica en la paleta -->
+    <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <img
+        src="/fondo.jpg"
+        alt=""
+        loading="eager"
+        decoding="async"
+        class="h-full w-full object-cover object-center opacity-45 scale-105"
+      />
+      <!-- Velo de contraste con los tonos #0A1A2F y #1B3355 para máxima legibilidad y profundidad -->
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-palette-darkest/65 via-palette-darkest/75 to-palette-darkest/90"
+      ></div>
+      <div
+        class="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,transparent_20%,rgba(10,26,47,0.75)_100%)]"
+      ></div>
+    </div>
+
+    <!-- Accesibilidad por teclado -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-palette-ice focus:text-palette-darkest focus:px-4 focus:py-2 focus:rounded-lg focus:font-mono focus:text-xs focus:font-semibold"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <div class="relative z-10 flex-1 flex flex-col">
+      <slot />
+    </div>
+
+    <style is:global>
+      /* Efecto Spotlight interactivo para las cards */
+      .spotlight-card {
+        position: relative;
+        overflow: hidden;
+        --mouse-x: 50%;
+        --mouse-y: 50%;
+      }
+      .spotlight-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          550px circle at var(--mouse-x) var(--mouse-y),
+          rgba(230, 236, 239, 0.09),
+          rgba(75, 97, 119, 0.06) 40%,
+          transparent 80%
+        );
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .spotlight-card:hover::before {
+        opacity: 1;
+      }
+    </style>
+
+    <script>
+      // Inicializa el seguimiento del cursor en todas las cards interactivas (.spotlight-card)
+      const initSpotlight = () => {
+        const cards = document.querySelectorAll<HTMLElement>('.spotlight-card');
+        cards.forEach((card) => {
+          card.addEventListener('mousemove', (e: MouseEvent) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+          });
+        });
+      };
+
+      initSpotlight();
+      document.addEventListener('astro:page-load', initSpotlight);
+    </script>
+  </body>
+</html>
