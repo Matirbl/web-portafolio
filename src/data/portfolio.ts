@@ -264,8 +264,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
   {
     label: 'GitHub',
-    href: 'https://github.com/',
-    handle: 'github.com/matias-pucheta',
+    href: 'https://github.com/Matirbl',
+    handle: 'github.com/Matirbl',
     icon: 'github',
   },
 ];
