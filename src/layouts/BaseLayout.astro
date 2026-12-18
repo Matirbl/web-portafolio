@@ -23,6 +23,7 @@ const jsonLd = {
   description: PROFILE.summary,
   email: PROFILE.email,
   telephone: PROFILE.phoneFormatted,
+  sameAs: [PROFILE.linkedinUrl, PROFILE.githubUrl],
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Cipolletti',
@@ -38,11 +39,9 @@ const jsonLd = {
     'Java',
     'Jasper Reports',
     'AI Automation',
-    'Multi-Tenant SaaS',
-    'NestJS',
-    'Fastify',
     'PostgreSQL',
     'TypeScript',
+    'Web Development',
   ],
 };
 ---
@@ -90,21 +89,20 @@ const jsonLd = {
   <body
     class="bg-palette-darkest text-palette-ice font-sans antialiased selection:bg-palette-steel selection:text-palette-ice min-h-screen flex flex-col relative overflow-x-hidden"
   >
-    <!-- Fondo con imagen de red geométrica (fondo.jpg) + capa atmosférica en la paleta -->
+    <!-- Fondo con imagen de red geométrica (fondo.jpg) + velo de alto contraste -->
     <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
       <img
         src="/fondo.jpg"
         alt=""
         loading="eager"
         decoding="async"
-        class="h-full w-full object-cover object-center opacity-45 scale-105"
+        class="h-full w-full object-cover object-center opacity-40 scale-105"
       />
-      <!-- Velo de contraste con los tonos #0A1A2F y #1B3355 para máxima legibilidad y profundidad -->
       <div
-        class="absolute inset-0 bg-gradient-to-b from-palette-darkest/65 via-palette-darkest/75 to-palette-darkest/90"
+        class="absolute inset-0 bg-gradient-to-b from-palette-darkest/75 via-palette-darkest/80 to-palette-darkest/95"
       ></div>
       <div
-        class="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,transparent_20%,rgba(10,26,47,0.75)_100%)]"
+        class="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,transparent_20%,rgba(10,26,47,0.8)_100%)]"
       ></div>
     </div>
 
@@ -121,7 +119,6 @@ const jsonLd = {
     </div>
 
     <style is:global>
-      /* Efecto Spotlight interactivo para las cards */
       .spotlight-card {
         position: relative;
         overflow: hidden;
@@ -149,7 +146,6 @@ const jsonLd = {
     </style>
 
     <script>
-      // Inicializa el seguimiento del cursor en todas las cards interactivas (.spotlight-card)
       const initSpotlight = () => {
         const cards = document.querySelectorAll<HTMLElement>('.spotlight-card');
         cards.forEach((card) => {

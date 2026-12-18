@@ -10,95 +10,159 @@ const { project } = Astro.props;
 
 <article
   data-category={project.category}
-  class="project-card spotlight-card group rounded-2xl bg-palette-navy/75 backdrop-blur-md border border-palette-steel/40 hover:border-palette-ice/50 p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-glow-strong"
+  class="project-card spotlight-card group rounded-2xl bg-palette-navy/85 backdrop-blur-md border border-palette-steel/45 hover:border-palette-ice/55 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-glow-strong"
 >
-  <div class="relative z-10">
-    <!-- Cabecera de la Card -->
-    <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-palette-steel/30">
-      <div class="flex items-center gap-3">
-        <span
-          class="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-palette-darkest border border-palette-steel/50 font-mono text-xs font-semibold text-palette-ice group-hover:bg-palette-ice group-hover:text-palette-darkest transition-colors"
-        >
-          {project.index}
-        </span>
-        <span class="font-mono text-xs uppercase tracking-wider text-palette-silver">
-          {project.categoryLabel}
-        </span>
-      </div>
-
-      <span
-        class="font-mono text-[11px] text-palette-ice/90 bg-palette-darkest/80 border border-palette-steel/40 px-3 py-1 rounded-full"
-      >
-        {project.architecture}
-      </span>
-    </div>
-
-    <!-- Título y Descripción -->
-    <div class="mt-6">
-      <h3
-        class="text-xl sm:text-2xl font-bold text-palette-ice group-hover:text-white tracking-tight transition-colors"
-      >
-        {project.title}
-      </h3>
-      <p class="mt-3 text-sm sm:text-base text-palette-silver leading-relaxed">
-        {project.description}
-      </p>
-    </div>
-
-    <!-- Métricas Técnicas Interactivas -->
-    <div class="mt-6 grid grid-cols-3 gap-2.5">
-      {
-        project.technicalMetrics.map((metric) => (
-          <div class="rounded-xl bg-palette-darkest/70 border border-palette-steel/30 p-3 group-hover:border-palette-steel/60 transition-colors">
-            <span class="block font-mono text-[10px] uppercase tracking-wider text-palette-silver">
-              {metric.label}
+  <div class="relative z-10 flex flex-col flex-1">
+    <!-- Vista Previa / Captura del Proyecto -->
+    {
+      project.image && (
+        <div class="relative aspect-video w-full overflow-hidden bg-palette-darkest border-b border-palette-steel/35">
+          <img
+            src={project.image}
+            alt={project.imageAlt ?? `Captura de ${project.title}`}
+            loading="lazy"
+            decoding="async"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          />
+          <!-- Fallback limpio si la captura aún no fue cargada en public/projects/ -->
+          <div
+            style="display: none;"
+            class="absolute inset-0 flex-col items-center justify-center gap-2 bg-gradient-to-br from-palette-darkest via-palette-navy/90 to-palette-darkest p-6 text-center"
+          >
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-palette-steel/60 bg-palette-darkest/80 font-mono text-sm text-palette-ice">
+              {project.index}
             </span>
-            <span class="mt-1 block font-mono text-xs sm:text-sm font-semibold text-palette-ice">
-              {metric.value}
+            <span class="font-mono text-xs uppercase tracking-wider text-palette-ice">
+              {project.title}
+            </span>
+            <span class="font-mono text-[11px] text-palette-silver">
+              Coloca la captura en <code class="text-palette-ice">public{project.image}</code>
             </span>
           </div>
-        ))
-      }
-    </div>
 
-    <!-- Acordeón Interactivo de Detalles de Ingeniería -->
-    <details class="mt-6 group/details rounded-xl bg-palette-darkest/50 border border-palette-steel/30 overflow-hidden">
-      <summary
-        class="cursor-pointer list-none px-4 py-3 flex items-center justify-between font-mono text-xs uppercase tracking-wider text-palette-ice hover:bg-palette-steel/20 transition-colors select-none"
-      >
-        <span class="flex items-center gap-2">
-          <span class="h-1.5 w-1.5 rounded-full bg-palette-ice"></span>
-          Ver decisiones de ingeniería y alcance
-        </span>
-        <span class="transition-transform duration-200 group-open/details:rotate-180 text-palette-silver">
-          ▼
-        </span>
-      </summary>
-      <ul class="px-4 pb-4 pt-2 space-y-2.5 border-t border-palette-steel/20">
-        {
-          project.highlights.map((point) => (
-            <li class="flex items-start gap-2.5 text-xs sm:text-sm text-palette-silver leading-relaxed">
-              <span class="font-mono text-palette-ice mt-0.5" aria-hidden="true">
-                ▹
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-palette-darkest/70 via-transparent to-transparent" />
+          <span class="absolute top-3 left-3 font-mono text-[11px] uppercase tracking-wider text-palette-ice bg-palette-darkest/85 backdrop-blur-sm border border-palette-steel/50 px-3 py-1 rounded-full">
+            {project.categoryLabel}
+          </span>
+        </div>
+      )
+    }
+
+    <div class="p-6 sm:p-7 flex flex-col flex-1">
+      <!-- Cabecera de la Card -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-palette-steel/35">
+        <div class="flex items-center gap-3">
+          <span
+            class="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-palette-darkest border border-palette-steel/60 font-mono text-xs font-semibold text-palette-ice group-hover:bg-palette-ice group-hover:text-palette-darkest transition-colors"
+          >
+            {project.index}
+          </span>
+          {
+            !project.image && (
+              <span class="font-mono text-xs uppercase tracking-wider text-palette-silver">
+                {project.categoryLabel}
               </span>
-              <span>{point}</span>
-            </li>
+            )
+          }
+          <span class="font-mono text-[11px] text-palette-ice bg-palette-darkest/85 border border-palette-steel/45 px-3 py-1 rounded-full">
+            {project.architecture}
+          </span>
+        </div>
+      </div>
+
+      <!-- Título y Descripción -->
+      <div class="mt-5">
+        <h3 class="text-xl sm:text-2xl font-bold text-palette-ice group-hover:text-white tracking-tight transition-colors">
+          {project.title}
+        </h3>
+        <p class="mt-3 text-sm sm:text-base text-palette-silver leading-relaxed">
+          {project.description}
+        </p>
+      </div>
+
+      <!-- Métricas Técnicas -->
+      <div class="mt-5 grid grid-cols-3 gap-2.5">
+        {
+          project.technicalMetrics.map((metric) => (
+            <div class="rounded-xl bg-palette-darkest/80 border border-palette-steel/35 p-3 group-hover:border-palette-steel/65 transition-colors">
+              <span class="block font-mono text-[10px] uppercase tracking-wider text-palette-muted">
+                {metric.label}
+              </span>
+              <span class="mt-1 block font-mono text-xs sm:text-sm font-semibold text-palette-ice">
+                {metric.value}
+              </span>
+            </div>
           ))
         }
-      </ul>
-    </details>
-  </div>
+      </div>
 
-  <!-- Pie de Tarjeta: Stack Tags -->
-  <div class="relative z-10 mt-6 pt-5 border-t border-palette-steel/30 flex flex-wrap items-center justify-between gap-4">
-    <ul class="flex flex-wrap gap-2" aria-label="Tecnologías utilizadas">
-      {
-        project.stack.map((tech) => (
-          <li class="font-mono text-xs text-palette-ice bg-palette-darkest/90 border border-palette-steel/50 hover:border-palette-ice px-3 py-1 rounded-lg transition-colors">
-            {tech}
-          </li>
-        ))
-      }
-    </ul>
+      <!-- Acordeón Interactivo de Detalles -->
+      <details class="mt-5 group/details rounded-xl bg-palette-darkest/60 border border-palette-steel/35 overflow-hidden">
+        <summary
+          class="cursor-pointer list-none px-4 py-3 flex items-center justify-between font-mono text-xs uppercase tracking-wider text-palette-ice hover:bg-palette-steel/25 transition-colors select-none"
+        >
+          <span class="flex items-center gap-2">
+            <span class="h-1.5 w-1.5 rounded-full bg-palette-ice"></span>
+            Ver detalles y alcance
+          </span>
+          <span class="transition-transform duration-200 group-open/details:rotate-180 text-palette-silver">
+            ▼
+          </span>
+        </summary>
+        <ul class="px-4 pb-4 pt-2 space-y-2.5 border-t border-palette-steel/25">
+          {
+            project.highlights.map((point) => (
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-palette-silver leading-relaxed">
+                <span class="font-mono text-palette-ice mt-0.5" aria-hidden="true">
+                  ▹
+                </span>
+                <span>{point}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+
+      <!-- Pie de Tarjeta: Stack y Enlaces -->
+      <div class="mt-6 pt-5 border-t border-palette-steel/35 flex flex-col gap-4 mt-auto">
+        <ul class="flex flex-wrap gap-2" aria-label="Tecnologías utilizadas">
+          {
+            project.stack.map((tech) => (
+              <li class="font-mono text-xs text-palette-ice bg-palette-darkest/90 border border-palette-steel/50 px-3 py-1 rounded-lg">
+                {tech}
+              </li>
+            ))
+          }
+        </ul>
+
+        {
+          (project.liveUrl || project.repoUrl) && (
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-xl bg-palette-ice text-palette-darkest font-mono text-xs font-semibold uppercase tracking-wider px-4 py-2.5 hover:bg-palette-silver transition-colors"
+                >
+                  Ver Proyecto ↗
+                </a>
+              )}
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-xl bg-palette-darkest/90 border border-palette-steel/60 hover:border-palette-ice text-palette-ice font-mono text-xs uppercase tracking-wider px-4 py-2.5 transition-colors"
+                >
+                  Código / GitHub ↗
+                </a>
+              )}
+            </div>
+          )
+        }
+      </div>
+    </div>
   </div>
 </article>

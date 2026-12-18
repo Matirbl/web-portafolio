@@ -1,4 +1,4 @@
-export type ProjectCategory = 'all' | 'erp' | 'saas' | 'automation';
+export type ProjectCategory = 'all' | 'web' | 'automation';
 
 export interface Project {
   id: string;
@@ -11,6 +11,8 @@ export interface Project {
   highlights: string[];
   technicalMetrics: { label: string; value: string }[];
   stack: string[];
+  image?: string;
+  imageAlt?: string;
   repoUrl?: string;
   liveUrl?: string;
   featured?: boolean;
@@ -41,7 +43,7 @@ export interface EducationItem {
 export interface SkillGroup {
   index: string;
   domain: string;
-  icon: string;
+  tag: string;
   summary: string;
   skills: { name: string; level: string }[];
 }

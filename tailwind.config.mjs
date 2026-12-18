@@ -9,8 +9,9 @@ export default {
           darkest: '#0A1A2F',   // Azul marino profundo (Fondo principal)
           navy: '#1B3355',      // Azul pizarra intenso (Cards y superficies elevadas)
           steel: '#4B6177',     // Azul acero (Bordes, acentos, badges)
-          silver: '#A7B2BC',    // Gris plata frío (Texto secundario)
-          ice: '#E6ECEF',       // Blanco hielo (Texto principal y alto contraste)
+          silver: '#CBD5E1',    // Gris plata frío de alto contraste (Texto secundario legible)
+          muted: '#9FB0C2',     // Gris azulado suave (Metadatos e índices)
+          ice: '#E6ECEF',       // Blanco hielo (Texto principal y títulos)
         },
       },
       fontFamily: {
